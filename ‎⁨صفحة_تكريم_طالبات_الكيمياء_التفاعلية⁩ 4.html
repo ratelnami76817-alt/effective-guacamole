@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الإبداع والتميز | تكريم طالبات أ/ مليحه الثبيتي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tajawal & Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Confetti & html2canvas for saving card -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        tajawal: ['Tajawal', 'sans-serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        tiffany: '#00d2d3',
+                        vividPurple: '#9c88ff',
+                        brightPink: '#ff6b81',
+                        goldSpark: '#feca57',
+                        deepLab: '#130f40',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, #190e36 0%, #2d1457 35%, #0f4c5c 75%, #161032 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Animated Floating Chemistry Elements */
+        .chem-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            animation: floatChem linear infinite;
+        }
+
+        @keyframes floatChem {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.25;
+            }
+            85% {
+                opacity: 0.25;
+            }
+            100% {
+                transform: translateY(-15vh) rotate(360deg) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Cards */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .glass-dropdown {
+            background: rgba(24, 15, 53, 0.96);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 210, 211, 0.4);
+        }
+
+        /* 3D Envelope & Card Animation */
+        .stage-perspective {
+            perspective: 1400px;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .envelope-body {
+            position: relative;
+            width: 100%;
+            height: 290px;
+            background: linear-gradient(145deg, #8c7ae6, #00a8ff);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 210, 211, 0.3);
+            overflow: visible;
+        }
+
+        /* Envelope Front Pocket Triangles */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            z-index: 20;
+            pointer-events: none;
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 240px solid rgba(156, 136, 255, 0.92);
+            border-right: 240px solid rgba(0, 210, 211, 0.92);
+            border-top: 145px solid transparent;
+            border-bottom: 145px solid rgba(113, 88, 226, 0.98);
+        }
+
+        /* Top Flap */
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 155px;
+            background: linear-gradient(180deg, #ff6b81 0%, #9c88ff 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), z-index 0.3s;
+            z-index: 30;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+        }
+
+        .envelope-wrapper.is-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 5;
+        }
+
+        /* Wax Seal */
+        .wax-seal {
+            position: absolute;
+            top: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 64px;
+            height: 64px;
+            background: radial-gradient(circle at 30% 30%, #ffeaa7, #feca57, #e1b12c);
+            border-radius: 50%;
+            z-index: 35;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4b2c00;
+            font-size: 24px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.8);
+            border: 3px dashed #fff3cd;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .envelope-wrapper.is-open .wax-seal {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.3);
+            pointer-events: none;
+        }
+
+        /* Certificate / Tribute Card Inside */
+        .tribute-card {
+            position: relative;
+            width: 92%;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 60%, #e0fbfc 100%);
+            color: #1e1b4b;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            border: 3px solid #feca57;
+            z-index: 10;
+            transform: translateY(15px) scale(0.92);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.35s;
+        }
+
+        .envelope-wrapper.is-open .tribute-card {
+            transform: translateY(-230px) scale(1);
+            opacity: 1;
+            z-index: 40;
+        }
+
+        @media (max-width: 640px) {
+            .envelope-body {
+                height: 250px;
+            }
+            .envelope-pocket::before {
+                border-left-width: 180px;
+                border-right-width: 180px;
+                border-top-width: 125px;
+                border-bottom-width: 125px;
+            }
+            .envelope-wrapper.is-open .tribute-card {
+                transform: translateY(-210px) scale(1);
+                width: 96%;
+                padding: 18px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00d2d3, #9c88ff);
+            border-radius: 10px;
+        }
+
+        .glow-btn {
+            background: linear-gradient(90deg, #00d2d3, #9c88ff, #ff6b81);
+            background-size: 200% auto;
+            transition: 0.4s;
+        }
+        .glow-btn:hover {
+            background-position: right center;
+            box-shadow: 0 0 25px rgba(255, 107, 129, 0.65);
+        }
+    </style>
+</head>
+<body class="relative flex flex-col justify-between selection:bg-tiffany selection:text-deepLab">
+
+    <!-- Floating Chemistry Background Elements -->
+    <div id="chemBackground" class="fixed inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Top Decorative Banner -->
+    <header class="relative z-10 pt-8 pb-4 px-4 text-center">
+        <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full glass-panel border-tiffany/40 text-goldSpark font-bold text-xs sm:text-sm mb-4 shadow-lg">
+            <i class="fa-solid fa-flask-vial text-tiffany animate-bounce"></i>
+            <span>مختبر التميز والإبداع الكيميائي</span>
+            <i class="fa-solid fa-atom text-brightPink animate-spin" style="animation-duration: 8s;"></i>
+        </div>
+
+        <h1 class="font-cairo text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-tiffany via-goldSpark to-brightPink drop-shadow-lg leading-tight mb-3">
+            لوحة شرف وتكريم طالباتي المبدعات
+        </h1>
+
+        <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+            لكل طالبةٍ منكنّ تفاعلٌ فريد وبصمةٌ مضيئة في عالم الكيمياء والحياة.. اكتبي اسمكِ أو اختاريه لتفتحي ظرف رسالتكِ الخاصة ✨🧪
+        </p>
+
+        <div class="mt-4 inline-block px-6 py-1.5 rounded-2xl bg-white/10 border border-goldSpark/40 text-goldSpark font-extrabold text-sm sm:text-base shadow-md">
+            <i class="fa-solid fa-feather-pointed ml-1"></i> معلمتكِ الفخورة بكِ: أ/ مليحه الثبيتي
+        </div>
+    </header>
+
+    <!-- Main Interactive Area -->
+    <main class="relative z-10 container mx-auto px-4 py-6 flex-grow flex flex-col items-center">
+
+        <!-- Search & Input Card -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-10 w-full max-w-2xl relative shadow-2xl border-t-2 border-tiffany/50">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-tiffany to-vividPurple flex items-center justify-center text-white text-2xl shadow-lg">
+                    <i class="fa-solid fa-vial-circle-check"></i>
+                </div>
+                <div class="text-right">
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">اكتشفي معادلة تميّزكِ</h2>
+                    <p class="text-xs sm:text-sm text-tiffany font-medium">أدخلي اسمكِ في الخانة أو اختاريه من القائمة السريعة</p>
+                </div>
+            </div>
+
+            <!-- Input + Autocomplete Suggestions -->
+            <div class="relative mb-4">
+                <div class="relative flex items-center">
+                    <span class="absolute right-4 text-tiffany text-xl pointer-events-none">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input
+                        type="text"
+                        id="studentInput"
+                        autocomplete="off"
+                        placeholder="اكتبي اسمكِ هنا (مثال: همس نايف العتيبي)..."
+                        class="w-full py-4 pr-12 pl-12 rounded-2xl bg-white/10 border-2 border-white/20 text-white placeholder-slate-300 text-base sm:text-lg font-bold focus:outline-none focus:border-tiffany focus:bg-white/15 transition-all shadow-inner"
+                    >
+                    <button
+                        id="clearInputBtn"
+                        onclick="clearSearch()"
+                        title="مسح النص"
+                        class="hidden absolute left-4 text-slate-300 hover:text-brightPink transition text-lg p-1"
+                    >
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Smart Live Autocomplete Dropdown -->
+                <div id="autocompleteList" class="hidden absolute left-0 right-0 mt-2 max-h-60 overflow-y-auto rounded-2xl glass-dropdown shadow-2xl z-40 divide-y divide-white/10">
+                    <!-- Dynamic suggestions -->
+                </div>
+            </div>
+
+            <!-- Quick Select Dropdown Alternative -->
+            <div class="mb-6">
+                <label for="studentSelect" class="block text-xs text-slate-300 mb-1.5 font-semibold">
+                    <i class="fa-solid fa-list-check text-goldSpark ml-1"></i> أو اختاري اسمكِ مباشرة من القائمة المنسدلة (74 طالبة):
+                </label>
+                <select
+                    id="studentSelect"
+                    onchange="handleDropdownSelect(this.value)"
+                    class="w-full py-3 px-4 rounded-xl bg-deepLab/80 border border-white/20 text-white text-sm sm:text-base font-semibold focus:outline-none focus:border-goldSpark cursor-pointer"
+                >
+                    <option value="">-- اضغطي لاختيار اسمكِ من القائمة --</option>
+                </select>
+            </div>
+
+            <!-- Main Action Button -->
+            <button
+                onclick="revealStudentMessage()"
+                class="glow-btn w-full py-4 px-6 rounded-2xl text-white font-black text-lg sm:text-xl shadow-xl transform active:scale-95 transition flex items-center justify-center gap-3 cursor-pointer"
+            >
+                <i class="fa-solid fa-envelope-open-text text-goldSpark text-2xl"></i>
+                <span>تعرفي على رسالتك ✨</span>
+            </button>
+
+            <!-- Inline Gentle Alert Message (No browser alert) -->
+            <div id="gentleAlert" class="hidden mt-5 p-4 rounded-2xl bg-brightPink/20 border border-brightPink/60 text-white flex items-start gap-3 animate-pulse">
+                <i class="fa-solid fa-flask-burst text-goldSpark text-xl mt-0.5"></i>
+                <div class="text-sm leading-relaxed">
+                    <p class="font-bold text-goldSpark">تفاعل غير مكتمل يا مبدعة!</p>
+                    <p id="gentleAlertText">يرجى التأكد من كتابة اسمكِ بشكل صحيح أو اختياره من القائمة المنسدلة أو شبكة الأسماء أدناه.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Organized Student Names Grid (Collapsible / Easy Click) -->
+        <section class="w-full max-w-5xl mt-10">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 px-2">
+                <h3 class="text-lg sm:text-xl font-extrabold text-white flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-lg bg-goldSpark/20 text-goldSpark flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-users-sparkles"></i>
+                    </span>
+                    <span>قائمة نجمات الكيمياء (انقري على اسمكِ مباشرة)</span>
+                </h3>
+                <span class="px-3 py-1 rounded-full bg-tiffany/20 text-tiffany text-xs font-bold border border-tiffany/30">
+                    العدد الكلي: 74 مبدعة
+                </span>
+            </div>
+
+            <div id="studentsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
+                <!-- Populated dynamically with all 74 students -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Celebration Envelope Modal -->
+    <div id="celebrationModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+        <div class="relative w-full max-w-xl my-auto pt-44 sm:pt-48 pb-6 flex flex-col items-center">
+
+            <!-- 3D Envelope Stage -->
+            <div class="stage-perspective w-full">
+                <div id="envelopeWrapper" class="envelope-wrapper">
+                    <div class="envelope-body">
+                        <!-- Top Flap -->
+                        <div class="envelope-flap"></div>
+
+                        <!-- Gold Wax Seal -->
+                        <div class="wax-seal" onclick="toggleEnvelopeState()" title="افتحي الظرف">
+                            <i class="fa-solid fa-atom"></i>
+                        </div>
+
+                        <!-- Front Pocket -->
+                        <div class="envelope-pocket"></div>
+
+                        <!-- The Tribute Card Emerging from the Envelope -->
+                        <div id="printableCard" class="tribute-card">
+                            <!-- Card Top Header -->
+                            <div class="flex items-center justify-between border-b-2 border-indigo-100 pb-3 mb-3">
+                                <div class="flex items-center gap-2">
+                                    <div id="cardElementBox" class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white flex flex-col items-center justify-center shadow-md border border-amber-300">
+                                        <span id="cardAtomicNum" class="text-[10px] font-bold leading-none opacity-90">79</span>
+                                        <span id="cardSymbol" class="text-lg font-black leading-tight">Au</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-[11px] font-bold text-purple-600 block">شهادة شكر وتقدير كيميائية</span>
+                                        <span id="cardElementTitle" class="text-xs font-extrabold text-teal-600">عنصر الذهب النفيس</span>
+                                    </div>
+                                </div>
+                                <div class="text-left">
+                                    <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">
+                                        <i class="fa-solid fa-star text-amber-500 ml-1"></i> متميزة
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Student Name -->
+                            <div class="text-center my-3 bg-gradient-to-r from-purple-50 via-cyan-50 to-pink-50 py-2.5 px-3 rounded-xl border border-purple-200/70">
+                                <p class="text-xs text-slate-500 font-bold mb-0.5">إلى طالبتي الرائعة والمتألقة:</p>
+                                <h3 id="cardStudentName" class="font-cairo text-xl sm:text-2xl font-black text-indigo-950">
+                                    <!-- Student Name -->
+                                </h3>
+                            </div>
+
+                            <!-- Personalized Message -->
+                            <div class="my-4 px-1">
+                                <p id="cardMessage" class="text-slate-700 text-sm sm:text-base leading-relaxed font-bold text-justify">
+                                    <!-- Unique Chemistry Message -->
+                                </p>
+                            </div>
+
+                            <!-- Card Footer & Teacher Signature -->
+                            <div class="mt-4 pt-3 border-t-2 border-dashed border-purple-200 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5 text-teal-600 text-xs font-bold">
+                                    <i class="fa-solid fa-flask"></i>
+                                    <span>كيمياء الإبداع والتميز</span>
+                                </div>
+                                <div class="text-left">
+                                    <p class="text-[11px] text-slate-500 font-bold">معلمتكِ المحبة لكِ دائماً:</p>
+                                    <p class="font-cairo text-base sm:text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-purple-700 to-pink-600">
+                                        معلمتك أ/ مليحه الثبيتي
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Action Controls -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3 z-50">
+                <button
+                    onclick="downloadCardImage()"
+                    id="saveCardBtn"
+                    class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center gap-2 transition transform hover:scale-105 cursor-pointer"
+                >
+                    <i class="fa-solid fa-camera"></i>
+                    <span>حفظ البطاقة كصورة تذكارية</span>
+                </button>
+
+                <button
+                    onclick="closeCelebrationModal()"
+                    class="px-5 py-3 rounded-2xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-extrabold text-sm sm:text-base shadow-lg flex items-center gap-2 transition cursor-pointer"
+                >
+                    <i class="fa-solid fa-rotate-right text-goldSpark"></i>
+                    <span>إغلاق / تجربة اسم آخر</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-6 px-4 mt-12 border-t border-white/10 bg-black/20 backdrop-blur-sm">
+        <p class="text-sm sm:text-base font-bold text-slate-200">
+            صُمم بكل حب وفخر لطالباتي المبدعات • <span class="text-goldSpark">معلمتك أ/ مليحه الثبيتي</span> 🧪✨
+        </p>
+    </footer>
+
+    <script>
+        // Exact list of all 74 students
+        const rawStudentNames = [
+            "همس نايف العتيبي",
+            "وتين طلال العتيبي",
+            "وتين نوار العتيبي",
+            "ياسمين شريف العتيبي",
+            "اسيل ضيف الله القرشي",
+            "انتصار محمد المجنوني",
+            "رزان نهار العتيبي",
+            "جوزاء نهار العتيبي",
+            "اسيل ماجد الجعيد",
+            "المى متعب الوذيناني",
+            "ابتهال يعيد الجعيد",
+            "جوانا بدر المطيري",
+            "جود عثمان الجعيد",
+            "جود سعيد المالكي",
+            "دانه سفران الجعيد",
+            "رنيم معيوض الحارثي",
+            "ريم حمود البقمي",
+            "رغد منصور البقمي",
+            "سديم عبدالله السبيعي",
+            "شهد مشعل العصيمي",
+            "عائشة محمد المطيري",
+            "عهد عبدالمحسن المطيري",
+            "فاتن مريسي الحارثي",
+            "لارين محمد الشهري",
+            "مأمونه قليل الروقي",
+            "ميار عبدالله العدواني",
+            "ميار خالد العصيمي",
+            "رزان مستور المطيري",
+            "رغد معيض البقمي",
+            "رفيف فايز النفاعي",
+            "رهف حامد الغموي",
+            "رهف بندر المطيري",
+            "ريماس سعد الحارثي",
+            "ريناد عادل الشريف",
+            "ريوف سطام العتيبي",
+            "سديم عوض الشلوي",
+            "شادن احمد المطيري",
+            "شهانه محمد الشهراني",
+            "رسيل عادل الزهراني",
+            "ديالا فهد الحارثي",
+            "رندا ماهر الحربي",
+            "شهد عبدالله العصيمي",
+            "شهد نايض البقمي",
+            "صبا هاني الجعيد",
+            "فاطمه طامي البقمي",
+            "لمار كايد الجودي",
+            "لمار مانع القرشي",
+            "لمياء فهد العتيبي",
+            "لمياء مانع القرشي",
+            "ندى شريان الجعيد",
+            "مشاعل رايد القرشي",
+            "نور محمد الجودي",
+            "ياسمين مبارك الحارثي",
+            "شجن ماجد القرشي",
+            "غاليه مقعد البقمي",
+            "حلا مرضي العتيبي",
+            "اصايل معجب العتيبي",
+            "ميلاف فراج الشهراني",
+            "دارين عبدالله البقمي",
+            "دانه ماطر العتيبي",
+            "أنوار عايض البقمي",
+            "ألماس متعب الخلوي",
+            "نوال سعد العتيبي",
+            "وسن منصور الصبحي",
+            "نداء سليم الخلوي",
+            "لين سلمان الغامدي",
+            "ليان محمد الجودي",
+            "ليان فهد الحارثي",
+            "ليان عايض الحارثي",
+            "ريم غازي الحارثي",
+            "شاره شاهر البقمي",
+            "احلام الغموي",
+            "احلام المطيري",
+            "أسيل الجودي"
+        ];
+
+        // Diverse Chemistry Elements & Titles
+        const chemElements = [
+            { symbol: "Au", num: "79", title: "عنصر الذهب النفيس" },
+            { symbol: "Pt", num: "78", title: "عنصر البلاتين النادر" },
+            { symbol: "Ag", num: "47", title: "عنصر الفضة اللامع" },
+            { symbol: "He", num: "02", title: "غاز الهيليوم النبيل" },
+            { symbol: "Ne", num: "10", title: "عنصر النيون المضيء" },
+            { symbol: "Ti", num: "22", title: "عنصر التيتانيوم القوي" },
+            { symbol: "C",  num: "06", title: "جوهرة الكربون والألماس" },
+            { symbol: "O",  num: "08", title: "أكسجين الإبداع والحياة" },
+            { symbol: "Ra", num: "88", title: "عنصر الراديوم المشعّ بالتميز" },
+            { symbol: "Kr", num: "36", title: "عنصر الكريبتون المتألق" }
+        ];
+
+        // Rich, varied, heartfelt chemistry-themed messages so each student gets a distinct message
+        const messageTemplates = [
+            "أنتِ كالعامل الحفّاز في مختبر النجاح؛ تسرّعين خطوات التميز وتنشرين طاقةً إيجابية تبهج كل من حولكِ. فخورة جداً بتألقكِ واجتهادكِ المستمر!",
+            "تفاعلكِ مع العلم يشبه التفاعلات الطاردة للحرارة؛ يشعّ دفئاً وحماساً وشغفاً بالمعرفة. دمتِ طالبةً استثنائية يُشار إليها بالبنان.",
+            "تماماً كالروابط التساهمية القوية، تجمعكِ بالعلم والتفوق علاقة راسخة لا تنكسر. أبارك لكِ هذا الحضور المشرق والعقل النيّر.",
+            "نقاؤكِ وهدوؤكِ وتركيزكِ العالي يذكّرني بالعناصر النبيلة في الجدول الدوري؛ ثابتة القيم، عالية المكانة، ومصدر إلهام لزميلاتكِ.",
+            "مثل البلورات الكيميائية التي تتشكل بدقة وإتقان، تبنين مستقبلكِ بخطوات واثقة وطموح لا يعرف المستحيل. استمري في هذا الإبداع!",
+            "حضوركِ في حصص الكيمياء يضيف للمكان بريقاً خاصاً كالنيون المضيء؛ ذكاء متّقد، وأخلاق رفيعة، وعزيمة تصنع المعجزات.",
+            "كفاءة تفاعلكِ واستيعابكِ للمفاهيم العلمية تدل على عقلية باحثة مبدعة ينتظرها مستقبل مشرق بإذن الله. شكراً لكونكِ مصدر فخر لي.",
+            "أنتِ كالألماس في صلابته وبريقه؛ صقلتِ موهبتكِ بالاجتهاد والمثابرة فكنتِ درّةً ثمينة بين طالباتي. دمتِ متألقة دائماً.",
+            "جهودكِ المتواصلة تشبه المعادلة الكيميائية الموزونة تماماً؛ عطاءٌ صادق يقابله تفوقٌ باهر ونجاحٌ مستحق. بوركتِ وبوركت همّتكِ.",
+            "شغفكِ بالاكتشاف وحبكِ للتعلم يجعلان منكِ عنصراً نادراً لا يتكرر. أسأل الله أن يكتب لكِ أعلى الدرجات في الدنيا والآخرة.",
+            "بصمتكِ الجميلة في الفصل واضحة كوضوح المحاليل النقية؛ أدبٌ جمّ، وتعاونٌ مثمر، وطموحٌ يعانق السماء. فخورة بكِ يا غالية.",
+            "أنتِ مصدر طاقة متجددة وإشعاع إيجابي في كل تجربة علمية وموقف دراسي. واصلي تألقكِ فالقمة تليق بكِ وبأمثالكِ.",
+            "دقتكِ في الفهم وحرصكِ على التميز يشبهان أدق التجارب المخبرية الناجحة. شكراً لكل لحظة إبداع قدّمتِها بكل حب وإخلاص.",
+            "كما تتحد الذرات لتصنع مركبات عظيمة، تتحد أخلاقكِ الراقية مع اجتهادكِ لتصنع طالبةً نموذجية أعتزّ بتدريسها كثيراً.",
+            "إصراركِ على التفوق وتجاوز الصعاب يثبت أنكِ تمتلكين طاقة تنشيط هائلة تقودكِ دائماً نحو الصدارة. دمتِ نجمةً ساطعة.",
+            "في كل مرة أرى فيها اجتهادكِ، أزداد يقيناً بأن مستقبل الوطن يزهر بعقولٍ مبدعة مثلكِ. لكِ مني كل الشكر والتقدير والدعاء بالتوفيق.",
+            "تألقكِ المستمر يضفي على درس الكيمياء بهجةً وحيوية لا توصف؛ أنتِ مثال رائع للطالبة الطموحة الواثقة بقدراتها.",
+            "كالذهب الذي لا يصدأ ولا يتغير بريقه، تبقين دائماً رمزاً للرقي والالتزام والتميز العلمي. حفظكِ الله ورعاكِ يا مبدعة."
+        ];
+
+        // Build structured student objects (74 items)
+        const studentsData = rawStudentNames.map((name, index) => {
+            const firstName = name.split(' ')[0];
+            const elem = chemElements[index % chemElements.length];
+            const template = messageTemplates[index % messageTemplates.length];
+            return {
+                id: index + 1,
+                name: name,
+                firstName: firstName,
+                element: elem,
+                message: `ابنتي الغالية ${firstName}.. ${template}`
+            };
+        });
+
+        // Arabic Text Normalization Function for flexible matching
+        function normalizeArabic(text) {
+            if (!text) return "";
+            return text
+                .trim()
+                .replace(/\s+/g, ' ') // collapse multiple spaces
+                .replace(/[أإآٱ]/g, 'ا') // normalize alef
+                .replace(/ة/g, 'ه') // normalize taa marbuta to haa
+                .replace(/ى/g, 'ي') // normalize alef maqsura to yaa
+                .replace(/[\u064B-\u065F]/g, ''); // remove tashkeel
+        }
+
+        // Create Floating Chemistry Icons in Background
+        function initFloatingChemistry() {
+            const container = document.getElementById('chemBackground');
+            const icons = [
+                'fa-flask', 'fa-atom', 'fa-vial', 'fa-microscope',
+                'fa-dna', 'fa-flask-vial', 'fa-mortar-pestle', 'fa-fire-flame-curved'
+            ];
+            const colors = ['#00d2d3', '#9c88ff', '#ff6b81', '#feca57', '#48dbfb'];
+
+            for (let i = 0; i < 24; i++) {
+                const el = document.createElement('i');
+                const iconClass = icons[i % icons.length];
+                const color = colors[i % colors.length];
+                const size = Math.floor(Math.random() * 24) + 18;
+                const left = Math.random() * 98;
+                const duration = Math.random() * 14 + 12;
+                const delay = Math.random() * -20;
+
+                el.className = `fa-solid ${iconClass} chem-particle`;
+                el.style.fontSize = `${size}px`;
+                el.style.color = color;
+                el.style.left = `${left}%`;
+                el.style.animationDuration = `${duration}s`;
+                el.style.animationDelay = `${delay}s`;
+
+                container.appendChild(el);
+            }
+        }
+
+        // Populate Select Dropdown & Clickable Grid
+        function populateStudentLists() {
+            const selectEl = document.getElementById('studentSelect');
+            const gridEl = document.getElementById('studentsGrid');
+
+            studentsData.forEach((student) => {
+                // Dropdown Option
+                const opt = document.createElement('option');
+                opt.value = student.id;
+                opt.textContent = `${student.id}. ${student.name}`;
+                selectEl.appendChild(opt);
+
+                // Grid Pill Card
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'glass-panel hover:bg-white/20 border border-white/15 hover:border-tiffany rounded-2xl p-3 text-right flex items-center justify-between gap-2 transition transform hover:-translate-y-0.5 cursor-pointer group';
+                btn.innerHTML = `
+                    <div class="flex items-center gap-2.5 overflow-hidden">
+                        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-tiffany/30 to-vividPurple/30 border border-tiffany/40 text-tiffany font-black text-xs flex items-center justify-center shrink-0 group-hover:bg-tiffany group-hover:text-deepLab transition">
+                            ${student.element.symbol}
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold text-white truncate">${student.name}</span>
+                    </div>
+                    <i class="fa-solid fa-envelope text-goldSpark/70 group-hover:text-goldSpark text-xs shrink-0"></i>
+                `;
+                btn.onclick = () => {
+                    document.getElementById('studentInput').value = student.name;
+                    document.getElementById('studentSelect').value = student.id;
+                    toggleClearButton();
+                    hideGentleAlert();
+                    openCelebrationForStudent(student);
+                };
+                gridEl.appendChild(btn);
+            });
+        }
+
+        // Live Autocomplete Handling
+        const inputEl = document.getElementById('studentInput');
+        const autocompleteEl = document.getElementById('autocompleteList');
+
+        inputEl.addEventListener('input', () => {
+            toggleClearButton();
+            hideGentleAlert();
+            const query = normalizeArabic(inputEl.value);
+
+            if (!query) {
+                autocompleteEl.classList.add('hidden');
+                return;
+            }
+
+            const matches = studentsData.filter(s =>
+                normalizeArabic(s.name).includes(query)
+            );
+
+            if (matches.length === 0) {
+                autocompleteEl.classList.add('hidden');
+                return;
+            }
+
+            autocompleteEl.innerHTML = '';
+            matches.slice(0, 8).forEach(student => {
+                const item = document.createElement('div');
+                item.className = 'px-4 py-3 hover:bg-tiffany/20 cursor-pointer flex items-center justify-between transition text-sm font-bold text-white';
+                item.innerHTML = `
+                    <span class="flex items-center gap-2">
+                        <i class="fa-solid fa-sparkles text-goldSpark text-xs"></i>
+                        <span>${student.name}</span>
+                    </span>
+                    <span class="text-xs px-2 py-0.5 rounded bg-white/10 text-tiffany">${student.element.symbol}</span>
+                `;
+                item.onclick = () => {
+                    inputEl.value = student.name;
+                    document.getElementById('studentSelect').value = student.id;
+                    autocompleteEl.classList.add('hidden');
+                    openCelebrationForStudent(student);
+                };
+                autocompleteEl.appendChild(item);
+            });
+
+            autocompleteEl.classList.remove('hidden');
+        });
+
+        // Close autocomplete when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!inputEl.contains(e.target) && !autocompleteEl.contains(e.target)) {
+                autocompleteEl.classList.add('hidden');
+            }
+        });
+
+        // Enter key triggers reveal
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                autocompleteEl.classList.add('hidden');
+                revealStudentMessage();
+            }
+        });
+
+        function toggleClearButton() {
+            const clearBtn = document.getElementById('clearInputBtn');
+            if (inputEl.value.trim().length > 0) {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        }
+
+        function clearSearch() {
+            inputEl.value = '';
+            document.getElementById('studentSelect').value = '';
+            autocompleteEl.classList.add('hidden');
+            toggleClearButton();
+            hideGentleAlert();
+            inputEl.focus();
+        }
+
+        function handleDropdownSelect(studentId) {
+            hideGentleAlert();
+            if (!studentId) return;
+            const student = studentsData.find(s => s.id === Number(studentId));
+            if (student) {
+                inputEl.value = student.name;
+                toggleClearButton();
+                openCelebrationForStudent(student);
+            }
+        }
+
+        function showGentleAlert(customMsg) {
+            const alertBox = document.getElementById('gentleAlert');
+            const alertText = document.getElementById('gentleAlertText');
+            alertText.textContent = customMsg;
+            alertBox.classList.remove('hidden');
+        }
+
+        function hideGentleAlert() {
+            document.getElementById('gentleAlert').classList.add('hidden');
+        }
+
+        // Main Button Action
+        function revealStudentMessage() {
+            autocompleteEl.classList.add('hidden');
+            const rawVal = inputEl.value.trim();
+
+            if (!rawVal) {
+                showGentleAlert("لطفاً اكتبي اسمكِ في الخانة أعلاه أو اختاريه من القائمة المنسدلة لتفتحي ظرف رسالتكِ ✨");
+                inputEl.focus();
+                return;
+            }
+
+            const normQuery = normalizeArabic(rawVal);
+
+            // 1. Exact normalized match
+            let found = studentsData.find(s => normalizeArabic(s.name) === normQuery);
+
+            // 2. Partial match if unique or clear
+            if (!found) {
+                const partialMatches = studentsData.filter(s => normalizeArabic(s.name).includes(normQuery));
+                if (partialMatches.length === 1) {
+                    found = partialMatches[0];
+                } else if (partialMatches.length > 1) {
+                    showGentleAlert(`يوجد أكثر من طالبة بهذا الاسم (${partialMatches.map(m => m.name).join('، ')})، يرجى اختيار اسمكِ الكامل من القائمة.`);
+                    return;
+                }
+            }
+
+            if (found) {
+                hideGentleAlert();
+                inputEl.value = found.name;
+                document.getElementById('studentSelect').value = found.id;
+                toggleClearButton();
+                openCelebrationForStudent(found);
+            } else {
+                showGentleAlert(`عذراً يا مبدعة، لم نجد الاسم "${rawVal}" في القائمة. تأكدي من كتابة اسمكِ بشكل صحيح أو اختاريه مباشرة من القائمة المنسدلة أو شبكة الأسماء أدناه 🌸`);
+            }
+        }
+
+        // Open Modal & Trigger 3D Envelope Opening + Confetti
+        function openCelebrationForStudent(student) {
+            const modal = document.getElementById('celebrationModal');
+            const wrapper = document.getElementById('envelopeWrapper');
+
+            // Populate Card Data
+            document.getElementById('cardStudentName').textContent = student.name;
+            document.getElementById('cardMessage').textContent = student.message;
+            document.getElementById('cardSymbol').textContent = student.element.symbol;
+            document.getElementById('cardAtomicNum').textContent = student.element.num;
+            document.getElementById('cardElementTitle').textContent = student.element.title;
+
+            // Reset envelope closed state first
+            wrapper.classList.remove('is-open');
+
+            // Show Modal
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Smoothly open the envelope after a brief moment
+            setTimeout(() => {
+                wrapper.classList.add('is-open');
+                fireCelebrationConfetti();
+            }, 350);
+        }
+
+        function toggleEnvelopeState() {
+            const wrapper = document.getElementById('envelopeWrapper');
+            wrapper.classList.toggle('is-open');
+            if (wrapper.classList.contains('is-open')) {
+                fireCelebrationConfetti();
+            }
+        }
+
+        function closeCelebrationModal() {
+            const modal = document.getElementById('celebrationModal');
+            const wrapper = document.getElementById('envelopeWrapper');
+            wrapper.classList.remove('is-open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 250);
+        }
+
+        // Festive Confetti Burst
+        function fireCelebrationConfetti() {
+            const colors = ['#00d2d3', '#9c88ff', '#ff6b81', '#feca57', '#ffffff'];
+            confetti({
+                particleCount: 85,
+                spread: 75,
+                origin: { y: 0.55 },
+                colors: colors
+            });
+            setTimeout(() => {
+                confetti({
+                    particleCount: 45,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0.1, y: 0.6 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 45,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 0.9, y: 0.6 },
+                    colors: colors
+                });
+            }, 300);
+        }
+
+        // Save Tribute Card as Souvenir Image
+        async function downloadCardImage() {
+            const cardEl = document.getElementById('printableCard');
+            const btn = document.getElementById('saveCardBtn');
+            const originalHTML = btn.innerHTML;
+
+            try {
+                btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري تجهيز الصورة...</span>';
+                btn.disabled = true;
+
+                const canvas = await html2canvas(cardEl, {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: '#ffffff'
+                });
+
+                const studentName = document.getElementById('cardStudentName').textContent.trim();
+                const link = document.createElement('a');
+                link.download = `تكريم_${studentName.replace(/\s+/g, '_')}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch (err) {
+                console.error('Error saving image:', err);
+            } finally {
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            initFloatingChemistry();
+            populateStudentLists();
+        };
+    </script>
+</body>
+</html>
